@@ -1,4 +1,5 @@
-# InfraPulse
+<<<<<<< HEAD
+# CityPulse/InfraPulse
 
 **Detect the failure. Predict the impact. Restore smarter.**
 
@@ -107,3 +108,6 @@ PostgreSQL with migrations, a Redis Streams event worker with idempotent process
 WebSocket live updates, a React dashboard, Docker Compose, and real or OpenStreetMap-based city data.
 
 [Optional: add a short note on how the project was built, including any AI assistance, as your hackathon rules require.]
+=======
+# CityPulse
+>>>>>>> origin/main
