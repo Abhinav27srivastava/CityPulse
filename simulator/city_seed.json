@@ -1,0 +1,375 @@
+{
+  "nodes": [
+    {
+      "id": "power-a",
+      "name": "Power Substation A",
+      "type": "POWER",
+      "criticality": 5,
+      "recovery_minutes": 120,
+      "latitude": 26.85,
+      "longitude": 80.94,
+      "backup_minutes": 0
+    },
+    {
+      "id": "power-b",
+      "name": "Power Substation B",
+      "type": "POWER",
+      "criticality": 5,
+      "recovery_minutes": 120,
+      "latitude": 26.87,
+      "longitude": 80.97,
+      "backup_minutes": 0
+    },
+    {
+      "id": "power-c",
+      "name": "Power Substation C",
+      "type": "POWER",
+      "criticality": 4,
+      "recovery_minutes": 90,
+      "latitude": 26.82,
+      "longitude": 80.91,
+      "backup_minutes": 0
+    },
+    {
+      "id": "hospital-generator",
+      "name": "Hospital Backup Generator",
+      "type": "POWER",
+      "criticality": 4,
+      "recovery_minutes": 30,
+      "latitude": 26.851,
+      "longitude": 80.951,
+      "backup_minutes": 0
+    },
+    {
+      "id": "pump-a",
+      "name": "Water Pump A",
+      "type": "WATER",
+      "criticality": 4,
+      "recovery_minutes": 60,
+      "latitude": 26.84,
+      "longitude": 80.95,
+      "backup_minutes": 120
+    },
+    {
+      "id": "pump-b",
+      "name": "Water Pump B",
+      "type": "WATER",
+      "criticality": 4,
+      "recovery_minutes": 60,
+      "latitude": 26.88,
+      "longitude": 80.98,
+      "backup_minutes": 120
+    },
+    {
+      "id": "treatment-plant",
+      "name": "Water Treatment Plant",
+      "type": "WATER",
+      "criticality": 5,
+      "recovery_minutes": 180,
+      "latitude": 26.86,
+      "longitude": 80.96,
+      "backup_minutes": 180
+    },
+    {
+      "id": "water-tower",
+      "name": "Water Tower Station",
+      "type": "WATER",
+      "criticality": 3,
+      "recovery_minutes": 45,
+      "latitude": 26.83,
+      "longitude": 80.92,
+      "backup_minutes": 360
+    },
+    {
+      "id": "tower-a",
+      "name": "Telecom Tower A",
+      "type": "TELECOM",
+      "criticality": 3,
+      "recovery_minutes": 45,
+      "latitude": 26.845,
+      "longitude": 80.935,
+      "backup_minutes": 240
+    },
+    {
+      "id": "tower-b",
+      "name": "Telecom Tower B",
+      "type": "TELECOM",
+      "criticality": 3,
+      "recovery_minutes": 45,
+      "latitude": 26.875,
+      "longitude": 80.985,
+      "backup_minutes": 240
+    },
+    {
+      "id": "telecom-core",
+      "name": "Telecom Core Exchange",
+      "type": "TELECOM",
+      "criticality": 5,
+      "recovery_minutes": 150,
+      "latitude": 26.865,
+      "longitude": 80.965,
+      "backup_minutes": 480
+    },
+    {
+      "id": "signals-a",
+      "name": "Traffic Signals Cluster A",
+      "type": "TRAFFIC",
+      "criticality": 2,
+      "recovery_minutes": 30,
+      "latitude": 26.848,
+      "longitude": 80.942,
+      "backup_minutes": 0
+    },
+    {
+      "id": "signals-b",
+      "name": "Traffic Signals Cluster B",
+      "type": "TRAFFIC",
+      "criticality": 2,
+      "recovery_minutes": 30,
+      "latitude": 26.822,
+      "longitude": 80.915,
+      "backup_minutes": 0
+    },
+    {
+      "id": "traffic-center",
+      "name": "Traffic Management Centre",
+      "type": "TRAFFIC",
+      "criticality": 4,
+      "recovery_minutes": 60,
+      "latitude": 26.858,
+      "longitude": 80.955,
+      "backup_minutes": 60
+    },
+    {
+      "id": "hospital",
+      "name": "City Hospital",
+      "type": "EMERGENCY",
+      "criticality": 5,
+      "recovery_minutes": 90,
+      "latitude": 26.852,
+      "longitude": 80.948,
+      "backup_minutes": 720
+    },
+    {
+      "id": "fire-station",
+      "name": "Fire Station",
+      "type": "EMERGENCY",
+      "criticality": 4,
+      "recovery_minutes": 60,
+      "latitude": 26.825,
+      "longitude": 80.918,
+      "backup_minutes": 30
+    },
+    {
+      "id": "dispatch",
+      "name": "Emergency Dispatch",
+      "type": "EMERGENCY",
+      "criticality": 5,
+      "recovery_minutes": 60,
+      "latitude": 26.862,
+      "longitude": 80.958,
+      "backup_minutes": 480
+    },
+    {
+      "id": "ops-center",
+      "name": "City Operations Centre",
+      "type": "CONTROL_CENTER",
+      "criticality": 4,
+      "recovery_minutes": 60,
+      "latitude": 26.866,
+      "longitude": 80.962,
+      "backup_minutes": 240
+    }
+  ],
+  "edges": [
+    {
+      "source": "power-a",
+      "target": "pump-a",
+      "dep_type": "REQUIRES",
+      "strength": 0.9,
+      "active": true
+    },
+    {
+      "source": "power-a",
+      "target": "signals-a",
+      "dep_type": "REQUIRES",
+      "strength": 0.8,
+      "active": true
+    },
+    {
+      "source": "power-a",
+      "target": "tower-a",
+      "dep_type": "REQUIRES",
+      "strength": 0.9,
+      "active": true
+    },
+    {
+      "source": "power-a",
+      "target": "hospital",
+      "dep_type": "REQUIRES",
+      "strength": 0.9,
+      "active": true
+    },
+    {
+      "source": "power-b",
+      "target": "pump-b",
+      "dep_type": "REQUIRES",
+      "strength": 0.9,
+      "active": true
+    },
+    {
+      "source": "power-b",
+      "target": "tower-b",
+      "dep_type": "REQUIRES",
+      "strength": 0.9,
+      "active": true
+    },
+    {
+      "source": "power-b",
+      "target": "telecom-core",
+      "dep_type": "REQUIRES",
+      "strength": 1.0,
+      "active": true
+    },
+    {
+      "source": "power-b",
+      "target": "ops-center",
+      "dep_type": "REQUIRES",
+      "strength": 0.6,
+      "active": true
+    },
+    {
+      "source": "power-c",
+      "target": "signals-b",
+      "dep_type": "REQUIRES",
+      "strength": 0.8,
+      "active": true
+    },
+    {
+      "source": "power-c",
+      "target": "fire-station",
+      "dep_type": "REQUIRES",
+      "strength": 0.7,
+      "active": true
+    },
+    {
+      "source": "power-c",
+      "target": "water-tower",
+      "dep_type": "REQUIRES",
+      "strength": 0.8,
+      "active": true
+    },
+    {
+      "source": "pump-a",
+      "target": "treatment-plant",
+      "dep_type": "REQUIRES",
+      "strength": 0.8,
+      "active": true
+    },
+    {
+      "source": "pump-b",
+      "target": "treatment-plant",
+      "dep_type": "REDUNDANT",
+      "strength": 0.6,
+      "active": true
+    },
+    {
+      "source": "pump-a",
+      "target": "hospital",
+      "dep_type": "REQUIRES",
+      "strength": 0.5,
+      "active": true
+    },
+    {
+      "source": "treatment-plant",
+      "target": "water-tower",
+      "dep_type": "REQUIRES",
+      "strength": 0.7,
+      "active": true
+    },
+    {
+      "source": "hospital-generator",
+      "target": "hospital",
+      "dep_type": "REDUNDANT",
+      "strength": 1.0,
+      "active": true
+    },
+    {
+      "source": "telecom-core",
+      "target": "tower-a",
+      "dep_type": "REQUIRES",
+      "strength": 0.7,
+      "active": true
+    },
+    {
+      "source": "telecom-core",
+      "target": "tower-b",
+      "dep_type": "REQUIRES",
+      "strength": 0.7,
+      "active": true
+    },
+    {
+      "source": "telecom-core",
+      "target": "ops-center",
+      "dep_type": "REQUIRES",
+      "strength": 0.8,
+      "active": true
+    },
+    {
+      "source": "telecom-core",
+      "target": "traffic-center",
+      "dep_type": "REQUIRES",
+      "strength": 0.7,
+      "active": true
+    },
+    {
+      "source": "tower-a",
+      "target": "dispatch",
+      "dep_type": "REQUIRES",
+      "strength": 0.8,
+      "active": true
+    },
+    {
+      "source": "tower-b",
+      "target": "dispatch",
+      "dep_type": "REDUNDANT",
+      "strength": 0.6,
+      "active": true
+    },
+    {
+      "source": "traffic-center",
+      "target": "signals-a",
+      "dep_type": "DEGRADED_BY",
+      "strength": 0.5,
+      "active": true
+    },
+    {
+      "source": "traffic-center",
+      "target": "signals-b",
+      "dep_type": "DEGRADED_BY",
+      "strength": 0.5,
+      "active": true
+    },
+    {
+      "source": "ops-center",
+      "target": "traffic-center",
+      "dep_type": "DEGRADED_BY",
+      "strength": 0.3,
+      "active": true
+    },
+    {
+      "source": "dispatch",
+      "target": "fire-station",
+      "dep_type": "REQUIRES",
+      "strength": 0.6,
+      "active": true
+    },
+    {
+      "source": "dispatch",
+      "target": "hospital",
+      "dep_type": "DEGRADED_BY",
+      "strength": 0.4,
+      "active": true
+    }
+  ]
+}

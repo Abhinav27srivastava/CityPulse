@@ -1,0 +1,86 @@
+{
+  "storm_1": {
+    "title": "Storm 1: four failures reported in arrival order",
+    "failures": [
+      {
+        "node_id": "tower-b",
+        "severity": 5
+      },
+      {
+        "node_id": "signals-a",
+        "severity": 5
+      },
+      {
+        "node_id": "power-c",
+        "severity": 5
+      },
+      {
+        "node_id": "power-b",
+        "severity": 5
+      }
+    ]
+  },
+  "storm_2": {
+    "title": "Storm 2: tower and fire station reported before substations",
+    "failures": [
+      {
+        "node_id": "tower-a",
+        "severity": 5
+      },
+      {
+        "node_id": "power-a",
+        "severity": 5
+      },
+      {
+        "node_id": "fire-station",
+        "severity": 5
+      },
+      {
+        "node_id": "power-b",
+        "severity": 5
+      }
+    ]
+  },
+  "storm_3": {
+    "title": "Storm 3: signals and pump reported first",
+    "failures": [
+      {
+        "node_id": "signals-b",
+        "severity": 5
+      },
+      {
+        "node_id": "pump-a",
+        "severity": 5
+      },
+      {
+        "node_id": "power-b",
+        "severity": 5
+      },
+      {
+        "node_id": "power-c",
+        "severity": 5
+      }
+    ]
+  },
+  "storm_4": {
+    "title": "Storm 4: two substations plus low-priority faults",
+    "failures": [
+      {
+        "node_id": "tower-b",
+        "severity": 5
+      },
+      {
+        "node_id": "pump-b",
+        "severity": 5
+      },
+      {
+        "node_id": "power-a",
+        "severity": 5
+      },
+      {
+        "node_id": "power-b",
+        "severity": 5
+      }
+    ]
+  }
+}
