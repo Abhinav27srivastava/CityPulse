@@ -1,113 +1,358 @@
-<<<<<<< HEAD
-# CityPulse/InfraPulse
+# CityPulse
 
-**Detect the failure. Predict the impact. Restore smarter.**
+### Detect the Failure. Predict the Impact. Restore Smarter.
 
-InfraPulse is a **simulation and decision-support prototype** for city infrastructure. It models power, water,
-telecom, traffic and emergency services as a dependency graph, and shows how one failure can spread to other
-services, *when* each one would go dark, and in what order repairs should happen.
+**CityPulse** is a simulation-based city infrastructure monitoring and decision-support platform that demonstrates how a failure in one urban infrastructure system can trigger cascading disruptions across other essential services.
 
-> All data is simulated. Backup durations, repair times and scores are modeled assumptions and heuristics,
-> not measurements or validated predictions. It does not control real infrastructure.
+It models electricity, water supply, telecommunications, traffic and emergency services as an interconnected dependency graph.
 
-## What it does
+When an infrastructure component fails, CityPulse identifies potentially affected services, projects when they may become unavailable based on modeled backup durations, calculates impact scores and recommends a priority order for restoration.
 
-- **Failure propagation:** a reported failure marks dependents as `AT_RISK` or `DEGRADED`. Only the reported node is `FAILED`.
-  Redundant backups, multiple paths and dependency cycles are handled.
-- **Time-aware projection:** each node has `backup_minutes` (battery, generator, stored water). The engine projects when
-  each service stops. A time slider in the dashboard shows the city at any hour after the failure.
-- **Impact scoring:** `criticality/5 x path strength x severity/5 x 100`, with a plain-language explanation per node.
-- **Recovery recommendations:** ranked by `criticality x (1 + affected downstream) / repair time`, with deadlines
-  ("restore within 2h or Water Pump A goes dark").
-- **Single-point-of-failure ranking:** each node is failed alone and the engine ranks which ones hurt the city most.
-- **Repair-order comparison:** simulates one repair crew in a multi-failure storm and compares *first reported*,
-  *highest criticality first*, a *greedy priority heuristic*, and a *search over all orders*, using
-  criticality-weighted outage-hours. Computed live, not hardcoded.
+> **Important:** CityPulse is a simulation and decision-support prototype. All infrastructure data, backup durations, repair times and scores are modeled assumptions or heuristics, not real-world measurements or validated predictions. It does not control actual infrastructure.
 
-### A finding worth knowing
-The greedy priority heuristic beats "first reported, first fixed", but in some scenarios simple
-"highest criticality first" does better. The searched order is best, but only inside the simulation model.
-That is why the project measures its ordering instead of claiming it is optimal.
+---
 
-## Run it
+## Key Features
 
-Requires Python 3.10+.
+### 1. Failure Propagation
+- Simulates infrastructure failures and identifies downstream dependencies.
+- Marks affected components as `AT_RISK` or `DEGRADED`.
+- Only the reported failed component is marked `FAILED`.
+- Handles redundant backups, multiple dependency paths and cycles.
+
+### 2. Time-Aware Failure Projection
+- Models backup capacity using `backup_minutes`.
+- Represents battery backup, generators and stored water.
+- Estimates when dependent services may become unavailable.
+- Provides an interactive time slider to explore future infrastructure states.
+
+### 3. Impact Scoring
+Calculates a heuristic impact score using:
+
+`(Criticality / 5) × Path Strength × (Severity / 5) × 100`
+
+Each affected component includes a plain-language explanation of its impact.
+
+### 4. Recovery Recommendations
+Ranks infrastructure restoration priorities using:
+
+`Criticality × (1 + Affected Downstream) / Repair Time`
+
+- Considers criticality, downstream impact and estimated repair time.
+- Displays estimated restoration durations.
+- Provides deadlines based on projected service failure times.
+
+### 5. Single Point of Failure (SPOF) Analysis
+- Simulates individual node failures.
+- Identifies components with significant downstream impact.
+- Ranks infrastructure components to highlight potential weak points.
+
+### 6. Repair-Order Comparison
+Simulates a multi-failure storm with one repair crew and compares four restoration strategies:
+
+- First Reported, First Fixed
+- Highest Criticality First
+- Greedy Priority Heuristic
+- Optimized Order (searches all possible orders within the simulation)
+
+Strategies are compared using **criticality-weighted outage-hours**.
+
+Results are calculated dynamically, not hardcoded.
+
+### Key Finding
+
+The greedy priority heuristic can outperform the first-reported-first-fixed approach, while highest-criticality-first may perform better in certain scenarios.
+
+The searched order provides the best result within the simulation model. This demonstrates why recovery strategies should be measured rather than assumed to be optimal.
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | HTML, SVG, JavaScript |
+| Backend | Python, FastAPI |
+| Graph Engine | NetworkX |
+| Algorithms | BFS/DFS, Dijkstra-based timeline analysis |
+| APIs | FastAPI REST APIs |
+| Data Storage | JSON seed files, in-memory state |
+| Testing | Pytest (39 tests) |
+
+### Architecture
+
+**01 — Input Layer**
+- Simulated infrastructure failure events
+- City infrastructure data from JSON files
+
+**02 — Core Engine**
+- Failure propagation
+- Time-aware failure projection
+- Impact scoring
+- Recovery recommendations
+- SPOF and repair-order analysis
+
+**03 — Data Layer**
+- JSON seed files
+- In-memory simulation state
+
+**04 — Output Layer**
+- Interactive city infrastructure dashboard
+- SVG dependency graph
+- Simulation and recovery controls
+
+### AI / ML
+
+CityPulse does not currently use a machine learning model. Its analysis is based on graph algorithms, dependency rules and heuristic scoring.
+
+### Future Technology Scope
+
+PostgreSQL, Redis Streams, WebSockets and cloud deployment are planned enhancements. They are not part of the current implementation.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10 or higher
+- Git
+- VS Code (recommended)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Abhinav27srivastava/CityPulse.git
+cd CityPulse
+```
+
+### 2. Navigate to Backend
 
 ```bash
 cd backend
+```
+
+### 3. Create a Virtual Environment
+
+```bash
 python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1      Mac/Linux: source .venv/bin/activate
+```
+
+### 4. Activate the Environment
+
+**Windows PowerShell:**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**Mac/Linux:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 5. Install Dependencies
+
+```bash
 pip install -r requirements.txt
-# Windows PowerShell: $env:PYTHONPATH="."             Mac/Linux: export PYTHONPATH=.
+```
+
+### 6. Configure Python Path
+
+**Windows PowerShell:**
+
+```powershell
+$env:PYTHONPATH="."
+```
+
+**Mac/Linux:**
+
+```bash
+export PYTHONPATH=.
+```
+
+### 7. Start the Application
+
+```bash
 python -m uvicorn app.main:app --reload
 ```
 
-Open http://127.0.0.1:8000 (API docs at `/docs`).
+Open the dashboard:
 
-Run the tests (39):
+http://127.0.0.1:8000/
+
+API documentation:
+
+http://127.0.0.1:8000/docs
+
+---
+
+## Running Tests
+
+Run the automated test suite:
 
 ```bash
 python -m pytest -q
 ```
 
-Print the base scenario in the terminal: `python demo.py`.
+The project includes 39 automated tests covering the implemented simulation and analysis features.
 
-## API
+## Running the Demo Scenario
 
-| Method | Path | Purpose |
+To print the base scenario in the terminal:
+
+```bash
+python demo.py
+```
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/api/health` | health check |
-| GET | `/api/state` | graph, statuses, impacts, recommendations, failure timeline |
-| POST | `/api/simulator/failure` | `{node_id, severity}` fail a node |
-| POST | `/api/simulator/recovery` | `{node_id}` recover a node (others stay failed) |
-| POST | `/api/simulator/reset` | reset the scenario |
-| GET | `/api/analysis/spof` | single-point-of-failure ranking |
-| GET | `/api/analysis/baseline?scenario=storm_1` | repair-order comparison |
+| GET | `/api/health` | Application health check |
+| GET | `/api/state` | Infrastructure graph, statuses, impacts and recommendations |
+| POST | `/api/simulator/failure` | Simulate a node failure |
+| POST | `/api/simulator/recovery` | Recover a failed node |
+| POST | `/api/simulator/reset` | Reset the simulation |
+| GET | `/api/analysis/spof` | Single Point of Failure ranking |
+| GET | `/api/analysis/baseline?scenario=storm_1` | Repair-order comparison |
 
-## How the model works
+### Example Failure Request
 
-- An edge `A -> B` means **B depends on A**.
-- `REQUIRES`: if A is affected, B is `AT_RISK`, unless B has a healthy `REDUNDANT` backup, then it is only `DEGRADED`.
-- `DEGRADED_BY`: B runs at reduced capacity. `REDUNDANT`: A was a backup for B.
-- Failure time of B = (time its supply is lost, or when its own backup sources also fail) + `backup_minutes[B]`,
-  computed with Dijkstra, so cycles terminate.
-- A recovery event removes the node from the failed set and recomputes, so other failures keep their effects.
-
-## Project structure
-
-```
-backend/app/
-  main.py                      FastAPI app and routes
-  domain.py                    Node and Edge objects
-  services/
-    graph_service.py           builds the NetworkX graph
-    propagation_service.py     failure propagation engine
-    timeline_service.py        time-aware failure projection
-    impact_service.py          impact scoring
-    recovery_service.py        recovery ranking and deadlines
-    analysis_service.py        one entry point for the above
-    spof_service.py            single-point-of-failure ranking
-    baseline_service.py        repair-order comparison
-  static/index.html            dashboard (plain HTML, SVG, JavaScript)
-backend/tests/                 pytest suite
-simulator/city_seed.json       18 nodes, 27 dependencies (simulated)
-simulator/scenarios.json       multi-failure storm scenarios
+```json
+{
+  "node_id": "power-a",
+  "severity": 5
+}
 ```
 
-## Limitations (honest status)
+### Example Recovery Request
 
-- State is held in memory. There is **no database, Redis event queue, WebSocket or Docker setup yet**.
-- The dashboard is plain HTML/JavaScript, not a React app.
-- Dependencies, backup durations and repair times are assumptions; real city data would replace them.
-- The repair-order model assumes one crew, no travel time, and simultaneous failures.
-- The SPOF ranking covers single-node failures only.
+```json
+{
+  "node_id": "power-a"
+}
+```
 
-## Possible next steps
+---
 
-PostgreSQL with migrations, a Redis Streams event worker with idempotent processing and retries,
-WebSocket live updates, a React dashboard, Docker Compose, and real or OpenStreetMap-based city data.
+## How the Model Works
 
-[Optional: add a short note on how the project was built, including any AI assistance, as your hackathon rules require.]
-=======
+### Dependency Graph
+
+An edge `A → B` means **B depends on A**.
+
+### Dependency Types
+
+- **REQUIRES:** If A is affected, B may become `AT_RISK`. A healthy redundant backup can reduce the impact.
+- **DEGRADED_BY:** B operates at reduced capacity when its dependency is affected.
+- **REDUNDANT:** Represents an alternate or backup dependency.
+
+### Failure Timeline
+
+The projected failure time of a dependent component is based on:
+
+`Time Supply Is Lost + Backup Duration`
+
+The engine uses Dijkstra-based timeline analysis to calculate projected failure times while handling dependency cycles.
+
+### Recovery Simulation
+
+When a recovery event occurs, the recovered node is removed from the failed set and the infrastructure state is recalculated. Other independent failures remain active.
+
+---
+
+## Project Structure
+
+```text
+CityPulse/
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── domain.py
+│   │   ├── services/
+│   │   │   ├── graph_service.py
+│   │   │   ├── propagation_service.py
+│   │   │   ├── timeline_service.py
+│   │   │   ├── impact_service.py
+│   │   │   ├── recovery_service.py
+│   │   │   ├── analysis_service.py
+│   │   │   ├── spof_service.py
+│   │   │   └── baseline_service.py
+│   │   └── static/
+│   │       └── index.html
+│   │
+│   ├── tests/
+│   ├── requirements.txt
+│   └── demo.py
+│
+├── simulator/
+│   ├── city_seed.json
+│   └── scenarios.json
+│
+└── README.md
+```
+
+### Simulated Infrastructure Dataset
+
+- 18 infrastructure nodes
+- 27 dependency relationships
+- Multiple infrastructure categories
+- Multi-failure storm scenarios
+
+---
+
+## Limitations
+
+CityPulse is currently a prototype with the following limitations:
+
+- Simulation state is stored in memory and resets when the application restarts.
+- No persistent database is currently implemented.
+- No Redis event queue or WebSocket integration.
+- The dashboard uses HTML, SVG and JavaScript rather than React.
+- Infrastructure dependencies, backup durations and repair times are modeled assumptions.
+- The repair-order model assumes one repair crew, no travel time and simultaneous initial failures.
+- SPOF analysis currently evaluates individual node failures.
+
+These limitations define the current prototype scope and provide opportunities for future development.
+
+---
+
+## Future Scope
+
+Potential future enhancements include:
+
+1. **PostgreSQL Integration:** Persistent storage for infrastructure nodes, incidents and simulation history.
+2. **Redis Streams:** Asynchronous event processing, retries and reliable event handling.
+3. **WebSocket Integration:** Real-time dashboard updates.
+4. **React Dashboard:** A more modular and scalable frontend.
+5. **Cloud Deployment:** Online access to the CityPulse platform.
+6. **Real Infrastructure Data:** Integration with authorized sensor feeds and validated infrastructure datasets.
+7. **Geospatial Visualization:** OpenStreetMap-based infrastructure mapping.
+
+---
+
+## Development & AI Assistance
+
+CityPulse was developed as a simulation-based software prototype using Python, FastAPI, NetworkX, HTML, SVG and JavaScript.
+
+AI tools assisted with brainstorming, code development, debugging and documentation. The team reviewed, tested and refined the implementation, including its failure propagation, impact analysis and recovery algorithms.
+
+All infrastructure data and simulation outcomes are modeled assumptions, not real-world measurements.
+
+---
+
+
+
+**Project:** CityPulse
+**GitHub:** https://github.com/Abhinav27srivastava/CityPulse
+
+---
+
 # CityPulse
->>>>>>> origin/main
+
+### A city is only as resilient as the connections that keep it running.
